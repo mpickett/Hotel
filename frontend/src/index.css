@@ -1,0 +1,440 @@
+/* ─── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #0d0d1a;
+  --surface:     #16162a;
+  --surface-2:   #1e1e36;
+  --border:      rgba(255,255,255,0.08);
+  --gold:        #c9a84c;
+  --gold-dim:    #a08030;
+  --text:        #e8e8f0;
+  --text-muted:  #8888aa;
+  --green:       #4ade80;
+  --red:         #f87171;
+  --radius:      16px;
+  --radius-sm:   8px;
+  --shadow:      0 8px 32px rgba(0,0,0,0.5);
+  --transition:  0.2s ease;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── App layout ─────────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotel-logo { font-size: 18px; color: var(--gold); }
+
+.hotel-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.sign-out-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sign-out-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.app-main {
+  flex: 1;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ─── Room Entry ─────────────────────────────────────────────────── */
+.room-entry {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+}
+
+.room-entry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.welcome-icon { font-size: 40px; display: block; margin-bottom: 16px; }
+
+.welcome-title {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.welcome-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.room-form { display: flex; flex-direction: column; gap: 12px; }
+
+.room-input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 14px 18px;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition);
+  width: 100%;
+}
+.room-input::placeholder { color: var(--text-muted); font-weight: 300; letter-spacing: 0.04em; }
+.room-input:focus { border-color: var(--gold); }
+.room-input--error { border-color: var(--red); }
+
+.input-error { font-size: 13px; color: var(--red); }
+
+/* ─── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 20px;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn--primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0d0d1a;
+  font-weight: 600;
+}
+.btn--primary:hover:not(:disabled) { background: #dab85a; border-color: #dab85a; }
+.btn--primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn--full { width: 100%; }
+
+/* ─── Spinner ─────────────────────────────────────────────────────── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: #0d0d1a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Room badge ─────────────────────────────────────────────────── */
+.room-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.room-badge-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.room-badge-number {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.room-badge-name {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* ─── Device panel ─────────────────────────────────────────────────── */
+.devices-list { display: flex; flex-direction: column; gap: 16px; }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
+  font-size: 14px;
+}
+
+/* ─── Light card ─────────────────────────────────────────────────── */
+.light-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: opacity var(--transition);
+}
+
+.light-card--off { opacity: 0.6; }
+
+.light-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.light-info { display: flex; align-items: center; gap: 10px; }
+
+.light-icon { font-size: 20px; }
+
+.light-name { font-size: 16px; font-weight: 500; }
+
+/* Power toggle */
+.power-toggle {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: all var(--transition);
+  color: var(--text-muted);
+}
+.power-toggle--on {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.12);
+}
+.power-toggle:active { transform: scale(0.92); }
+
+/* ─── Feedback strip ─────────────────────────────────────────────── */
+.feedback-strip {
+  font-size: 12px;
+  text-align: center;
+  padding: 5px;
+  animation: fade-out 1.2s ease forwards;
+}
+.feedback-strip--ok  { background: rgba(74,222,128,0.15); color: var(--green); }
+.feedback-strip--err { background: rgba(248,113,113,0.15); color: var(--red); }
+@keyframes fade-out { 0%,60% { opacity:1; } 100% { opacity:0; } }
+
+/* ─── Controls ─────────────────────────────────────────────────────── */
+.light-controls { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+
+.control-section { display: flex; flex-direction: column; gap: 10px; }
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.control-value { font-weight: 500; color: var(--text); }
+
+/* ─── Sliders ─────────────────────────────────────────────────────── */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.brightness-slider {
+  background: linear-gradient(
+    to right,
+    var(--gold) var(--val, 80%),
+    var(--surface-2) var(--val, 80%)
+  );
+}
+
+.temp-slider {
+  background: linear-gradient(to right, #ff9a3c, #ffd9a0, #cce8ff);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--gold);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.slider::-moz-range-thumb {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--gold);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ─── Mode tabs ─────────────────────────────────────────────────────── */
+.mode-tabs {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px;
+  transition: var(--transition);
+}
+.mode-tab--active {
+  background: var(--surface);
+  color: var(--gold);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* ─── Color picker ─────────────────────────────────────────────────── */
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.color-picker-native {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 52px; height: 40px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: none;
+  padding: 2px;
+}
+.color-picker-native::-webkit-color-swatch-wrapper { padding: 0; border-radius: 6px; }
+.color-picker-native::-webkit-color-swatch { border: none; border-radius: 4px; }
+
+.color-picker-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ─── Swatches ─────────────────────────────────────────────────────── */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.swatch {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.swatch:active { transform: scale(0.88); }
+.swatch--active { border-color: #fff; transform: scale(1.1); }
+
+/* ─── Temperature presets ─────────────────────────────────────────── */
+.kelvin-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #333;
+}
+
+.temp-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 14px;
+  transition: var(--transition);
+}
+.preset-btn--active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+.preset-btn:hover:not(.preset-btn--active) { border-color: rgba(255,255,255,0.2); }
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .swatches { grid-template-columns: repeat(6, 1fr); }
+  .temp-presets .preset-btn { font-size: 11px; padding: 5px 10px; }
+}

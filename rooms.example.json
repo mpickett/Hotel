@@ -1,0 +1,32 @@
+{
+  "101": {
+    "room_number": "101",
+    "name": "Deluxe King",
+    "devices": [
+      {
+        "id": "REPLACE_WITH_DEVICE_ID_FROM_discover.py",
+        "name": "Accent Lights",
+        "type": "light",
+        "supports": ["power", "brightness", "color", "color_temperature"]
+      }
+    ]
+  },
+  "202": {
+    "room_number": "202",
+    "name": "Suite",
+    "devices": [
+      {
+        "id": "REPLACE_WITH_DEVICE_ID",
+        "name": "Bed Rope Lights",
+        "type": "light",
+        "supports": ["power", "brightness", "color", "color_temperature"]
+      },
+      {
+        "id": "REPLACE_WITH_SECOND_DEVICE_ID",
+        "name": "Lounge Lights",
+        "type": "light",
+        "supports": ["power", "brightness", "color", "color_temperature"]
+      }
+    ]
+  }
+}
